@@ -1,8 +1,6 @@
 # Welcome to the IEEE Beats Instruction Guide
 Your music, your way.
 
-![IEEE Beatz](example.png)
-
 ## Requirements
 You'll need a few things to get started.
 
