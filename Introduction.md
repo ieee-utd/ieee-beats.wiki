@@ -1,5 +1,3 @@
-# Introduction
-
 The goal: a fully-functional music streaming service tailored to *you*.
 
 ## What You Will Learn
