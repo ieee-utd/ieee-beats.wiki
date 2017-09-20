@@ -652,3 +652,8 @@ Your file should look something like what's below. If it doesn't, it's OK as lon
 ```
 
 </details>
+
+### Step 5
+
+Next, we will add another slider to represent the current position in the song.
+
