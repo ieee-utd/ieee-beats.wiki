@@ -444,3 +444,211 @@ Our `beats-playbar.html` should look like the one below. If it doesn't and still
 
 Next, we will add volume, repeat, and loop buttons using the same principles of **flex layout**. Be sure to keep open the Flex Layout Guide from before.
 
+Let's surround our `paper-icon-button`s with a `div` with `class="center"`. Also, create `div`s with classes `left` and `right`, like so:
+
+``` html
+<paper-card>
+  <div class="bar-container">
+    <div class="left">
+
+    </div>
+    <div class="center">
+      <paper-icon-button icon="mdi:rewind-outline"></paper-icon-button>
+      <paper-icon-button icon="mdi:play" class="play"></paper-icon-button>
+      <paper-icon-button icon="mdi:fast-forward-outline"></paper-icon-button>
+    </div>
+    <div class="right">
+
+    </div>
+  </div>
+</paper-card>
+```
+
+Now, create whatever buttons you want to on the left side (repeat, shuffle, etc.) and add a volume button on the right side.
+
+<details>
+<summary>Possible Solution</summary>
+
+``` html
+<paper-card>
+  <div class="bar-container">
+    <div class="left">
+      <paper-icon-button icon="mdi:repeat"></paper-icon-button>
+      <paper-icon-button icon="mdi:shuffle"></paper-icon-button>
+    </div>
+    <div class="center">
+      <paper-icon-button icon="mdi:rewind-outline"></paper-icon-button>
+      <paper-icon-button icon="mdi:play" class="play"></paper-icon-button>
+      <paper-icon-button icon="mdi:fast-forward-outline"></paper-icon-button>
+    </div>
+    <div class="right">
+      <paper-icon-button icon="mdi:volume-high"></paper-icon-button>
+    </div>
+  </div>
+</paper-card>
+```
+
+</details>
+
+Then, let's change the styling of our `bar-container` and style the `.left` and `.right` classes. Here's the CSS:
+
+``` css
+div.bar-container {
+  @apply --layout-horizontal;
+  /*@apply --layout-center-justified; now it's just "justified"*/
+  @apply --layout-justified;
+  @apply --layout-center;
+}
+div.bar-container > .left {
+  @apply --layout-horizontal;
+  @apply --layout-start-justified;
+}
+div.bar-container > .right {
+  @apply --layout-horizontal;
+  @apply --layout-end-justified;
+}
+```
+
+Notice how the `left` and `right` items spread out (that's the `justified` in the `bar-container`!) Also, we justified the `.left` and `.right` classes to their appropriate side (the `>` indicates that a component with class `left`/`right` must be immediately inside a `div.bar-container`).
+
+*TIP! Use `>` in CSS to show an **immediate relationship** between a parent and a child. `parent > child` means that the `child` is an immediate descendant of the `parent`.*
+
+Try it! Notice that the play button is no longer exactly in the center of the playbar. We can fix this by adding `--layout-flex` to both the `.left` and `.right` classes.
+
+<details>
+<summary>Possible Solution</summary>
+
+``` css
+div.bar-container > .left {
+  @apply --layout-horizontal;
+  @apply --layout-flex;
+  @apply --layout-start-justified;
+}
+div.bar-container > .right {
+  @apply --layout-horizontal;
+  @apply --layout-flex;
+  @apply --layout-end-justified;
+}
+```
+
+</details>
+
+Once that's done, the play button should be in the center! :+1:
+
+Finally, we will add a new element, a `paper-slider` (look this up on https://webcomponents.org and click "paper-slider" just under the "Overview" button on the left side of the screen). Add a `paper-slider` to the right side, just before the volume button. Give the `paper-slider` a class of `volume` and have it start at 50%.
+
+<details>
+<summary>Possible Solution</summary>
+
+``` html
+<div class="right">
+  <paper-slider value="50" class="volume"></paper-slider>
+  <paper-icon-button icon="mdi:volume-high"></paper-icon-button>
+</div>
+```
+
+</details>
+
+Then, style it so that the slider and knob color is white. (Remember: see the documentation.) Then, make sure the slider is exactly `100px` wide (adjust to taste).
+
+<details>
+<summary>Possible Solution</summary>
+
+``` css
+paper-slider.volume {
+  --paper-slider-active-color: white;
+  --paper-slider-knob-color: white;
+  width: 100px;
+}
+```
+
+</details>
+
+### Checkpoint 2
+
+Your file should look something like what's below. If it doesn't, it's OK as long as everything looks good to you!
+
+<details>
+<summary>Possible `beats-playbar.html`</summary>
+
+``` html
+<dom-module id="beats-playbar">
+  <template>
+    <style include="shared-styles">
+      :host {
+        display: block;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+      }
+      paper-card {
+        display: block;
+        background-color: var(--color-primary);
+        color: white;
+        padding: 16px;
+      }
+      paper-icon-button {
+        --paper-icon-button-ink-color: white;
+        margin-left: 6px;
+        margin-right: 6px;
+      }
+      paper-icon-button.play {
+        width: 48px;
+        height: 48px;
+        color: var(--color-accent);
+      }
+      div.bar-container {
+        @apply --layout-horizontal;
+        /*@apply --layout-center-justified;*/
+        @apply --layout-justified;
+        @apply --layout-center;
+      }
+      div.bar-container > .left {
+        @apply --layout-horizontal;
+        @apply --layout-flex;
+        @apply --layout-start-justified;
+      }
+      div.bar-container > .right {
+        @apply --layout-horizontal;
+        @apply --layout-flex;
+        @apply --layout-end-justified;
+      }
+      paper-slider.volume {
+        --paper-slider-active-color: white;
+        --paper-slider-knob-color: white;
+        width: 100px;
+      }
+    </style>
+
+    <paper-card>
+      <div class="bar-container">
+        <div class="left">
+          <paper-icon-button icon="mdi:repeat"></paper-icon-button>
+          <paper-icon-button icon="mdi:shuffle"></paper-icon-button>
+        </div>
+        <div class="center">
+          <paper-icon-button icon="mdi:rewind-outline"></paper-icon-button>
+          <paper-icon-button icon="mdi:play" class="play"></paper-icon-button>
+          <paper-icon-button icon="mdi:fast-forward-outline"></paper-icon-button>
+        </div>
+        <div class="right">
+          <paper-slider value="50" class="volume"></paper-slider>
+          <paper-icon-button icon="mdi:volume-high"></paper-icon-button>
+        </div>
+      </div>
+    </paper-card>
+
+  </template>
+
+  <script>
+    class BeatsPlaybar extends Polymer.Element {
+      static get is() { return 'beats-playbar'; }
+    }
+
+    window.customElements.define(BeatsPlaybar.is, BeatsPlaybar);
+  </script>
+</dom-module>
+```
+
+</details>
