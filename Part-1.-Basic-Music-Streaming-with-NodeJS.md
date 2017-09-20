@@ -273,3 +273,101 @@ router.get('/stream', (req, res) => {
   });
 });
 ```
+
+Now that we have that, let's convert the number `123456-849289` (or two numbers separated by a single dash) into a machine-readable `begin` and `end`. We copied this part from StackOverflow, but if you want to try to figure it out yourself, we won't stop you. :smile: 
+
+<details>
+<summary>Possible Solution</summary>
+
+``` js
+//Chunked mode
+var range = req.headers.range;
+var parts = range.replace(/bytes=/, "").split("-");
+var partialstart = parts[0];
+var partialend = parts[1];
+
+var start = parseInt(partialstart, 10);
+var end = partialend ? parseInt(partialend, 10) : length-1;
+var chunksize = (end-start)+1;
+
+var stream = fs.createReadStream(filename, {start: start, end: end});
+res.writeHead(206, { //206=Partial Content (chunked!)
+  'Content-Range': 'bytes ' + start + '-' + end + '/' + length,
+  'Accept-Ranges': 'bytes',
+  'Content-Length': chunksize,
+  'Content-Type': 'audio/mpeg'
+});
+stream.pipe(res);
+```
+
+</details>
+
+We will test this code in the next Part.
+
+### Summing Up
+
+- **NodeJS**: Our back-end server technology, allowing us to write JavaScript that interacts with the filesystem
+- **ExpressJS**: A nodeJS import that allows making APIs quickly and easily.
+- **Headers**: Part of an HTTP request that specifies certain "metadata"
+- **Streams**: Allows NodeJS to send the file as it is being read (instead of reading the entire file then sending it)
+- **Chunking**: A method that allows sending small parts of a large file (as opposed to sending the entire file)
+
+Here's all the code so far:
+
+``` js
+/** This file contains all of the API calls **/
+
+//ExpressJS allows us to create REST APIs easily
+const express = require('express');
+//Here's the ExpressJS router
+const router = express.Router();
+//This is required to read the filesystem
+const fs = require('fs');
+
+/** A test request!
+    GET /api
+**/
+router.get('/', (req, res) => {
+  //Send some witty plaintext
+  res.send("Welcome to Arthur Pachachura's Beats!");
+});
+
+router.get('/stream', (req, res) => {
+  //read file
+  const filename = "music/Train - Hey Soul Sister.mp3";
+  fs.stat(filename, (err, stats) => {
+    var length = stats.size;
+    if (req.headers['range']) {
+      //Chunked mode
+      var range = req.headers.range;
+      var parts = range.replace(/bytes=/, "").split("-");
+      var partialstart = parts[0];
+      var partialend = parts[1];
+
+      var start = parseInt(partialstart, 10);
+      var end = partialend ? parseInt(partialend, 10) : length-1;
+      var chunksize = (end-start)+1;
+
+      var stream = fs.createReadStream(filename, {start: start, end: end});
+      res.writeHead(206, { //206=Partial Content (chunked!)
+         'Content-Range': 'bytes ' + start + '-' + end + '/' + length,
+         'Accept-Ranges': 'bytes',
+         'Content-Length': chunksize,
+         'Content-Type': 'audio/mpeg'
+      });
+      stream.pipe(res);
+    } else {
+      //Regular mode
+      //set headers
+      res.writeHead(200, {
+        "Content-Type": "audio/mpeg",
+        "Content-Length": length
+      });
+      //create and pipe a stream to the response
+      fs.createReadStream(filename).pipe(res);
+    }
+  });
+});
+
+module.exports = router;
+```
