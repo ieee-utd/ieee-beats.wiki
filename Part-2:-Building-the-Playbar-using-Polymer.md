@@ -687,4 +687,23 @@ Then add a new `paper-slider` inside it with two times on the left and right, li
 </paper-card>
 ```
 
-* Why `span`? *
+*Why `span`? There isn't much difference between `div` and `span`, but it's more standard to use `span` when you are just wrapping text.*
+
+Finally, let's style it! We'll change the color of the bar to our accent color, stretch the bar to maximize its width, and add a little padding to the time displays.
+
+``` css
+paper-slider.position {
+  @apply --layout-flex;
+  --paper-slider-active-color: var(--color-accent);
+   --paper-slider-knob-color: var(--color-accent);
+}
+span.time {
+  padding: 12px;
+  font-size: 18px;
+  opacity: 0.7;
+}
+```
+
+### Ready for JS?
+
+In the next part, we will be using JavaScript to make the playbar work!
