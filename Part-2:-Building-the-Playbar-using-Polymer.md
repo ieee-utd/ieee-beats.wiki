@@ -657,3 +657,34 @@ Your file should look something like what's below. If it doesn't, it's OK as lon
 
 Next, we will add another slider to represent the current position in the song.
 
+Start by adding a new `bar-container` above the current one, but still inside the `paper-card`:
+
+``` html
+<paper-card>
+  <div class="bar-container">
+    
+  </div>
+
+  <div class="bar-container">
+    ...
+  </div>
+</paper-card>
+```
+
+Then add a new `paper-slider` inside it with two times on the left and right, like this:
+
+``` html
+<paper-card>
+  <div class="bar-container">
+    <span class="time">0:00</span>
+    <paper-slider value="0" min="0" max="120" class="position"></paper-slider>
+    <span class="time">-2:00</span>
+  </div>
+
+  <div class="bar-container">
+    ...
+  </div>
+</paper-card>
+```
+
+* Why `span`? *
