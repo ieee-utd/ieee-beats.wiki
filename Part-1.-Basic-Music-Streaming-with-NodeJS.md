@@ -151,7 +151,7 @@ router.get('/stream', (req, res) => {
 
 However, there's a downside of using streams. Try the code above. Notice that the web browser can't identify how long the song is. This is because the stream only reads as much of the file as the browser requests. In order to allow scrolling through the song, we will need to tell the browser how long the file is. This is done with the `Content-Length` header.
 
-First, use `[fs.stat](https://nodejs.org/dist/latest-v6.x/docs/api/fs.html#fs_fs_stat_path_callback)` (result: [`fs.Stats`](https://nodejs.org/dist/latest-v6.x/docs/api/fs.html#fs_class_fs_stats)) to get the length of the file (in bytes).
+First, use [`fs.stat`](https://nodejs.org/dist/latest-v6.x/docs/api/fs.html#fs_fs_stat_path_callback) (result: [`fs.Stats`](https://nodejs.org/dist/latest-v6.x/docs/api/fs.html#fs_class_fs_stats)) to get the length of the file (in bytes).
 
 <details>
 <summary>Possible Solution</summary>
