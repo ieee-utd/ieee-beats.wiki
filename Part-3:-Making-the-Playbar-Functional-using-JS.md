@@ -175,4 +175,89 @@ Now let's display these values in place of our current times.
 
 ** NOTE: It is important that the value binding on the `paper-slider` is a **two-way binding**. If it wasn't, when we change the slider, the time will not update properly. **
 
-Try it! Notice how when you finish sliding the slider, the time on the left updates?
+Try it! Notice how when you finish sliding the slider, the time on the left updates? However, the time is in seconds, and that's not really user-friendly.
+
+Now, we will learn how to use Polymer **computed bindings**. We will create a function `_currentTime(position)` that requires one variable, `position`, and returns a string, the current time.
+
+For example, `_currentTime(119) == "1:59"` and `_currentTime(1) == "0:01"`. Here's what your JS should look like:
+
+``` js
+class BeatsPlaybar extends Polymer.Element {
+  static get is() { return 'beats-playbar'; }
+
+  static get properties() { return {
+    position: { type: Number, value: 102 },
+    length: { type: Number, value: 130 }
+  }}
+
+  _currentTime(position) {
+    //insert your code here
+  }
+}
+
+window.customElements.define(BeatsPlaybar.is, BeatsPlaybar);
+```
+
+To test the computed binding, set the items in `bar-container` like so:
+
+``` html
+<span class="time">[[_currentTime(position)]]</span>
+<paper-slider value="{{position}}" min="0" max="[[length]]" class="position"></paper-slider>
+<span class="time">-2:00</span>
+```
+
+Now, try writing the `_currentTime` function.
+
+<details>
+<summary>Possible Solution</summary>
+
+``` js
+_currentTime(position) {
+  return Math.floor(position/60) + ":" + (position%60 < 10 ? "0" : "") + Math.floor(position%60)
+}
+```
+
+</details>
+
+*NOTE: we use `_` to prefix a "private" functions. Public functions should not have a `_` prefix.*
+
+Next, create a function `_timeRemaining(position, length)` that calculates the time remaining based on the `position` (in seconds) and `length` (in seconds). First, change the HTML to reflect this:
+
+``` html
+<span class="time">[[_currentTime(position)]]</span>
+<paper-slider value="{{position}}" min="0" max="[[length]]" class="position"></paper-slider>
+<span class="time">-[[_timeRemaining(position, length)]]</span>
+```
+
+<details>
+<summary>Possible Solution</summary>
+
+``` js
+_timeRemaining(position, length) {
+  return this._currentTime(length - position);
+}
+```
+
+*NOTE: you can "cheat" and use the `this` keywork to call `_currentTime`.*
+
+</details>
+
+Try it! If the times change as you slide around, well done!
+
+### Step 2
+
+Next, we will add sound 🔉! To add sound, we will use the [`HTML5 <audio> element`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/audio). Make sure you look over the API doc.
+
+Let's start by adding the `audio` element directly inside the `beats-playbar`, just above where we defined the `paper-card`. We will point it to our stream (make sure the API is still running) and set `autoplay` (start playing right away) and `autobuffer` (enabled buffered mode).
+
+``` html
+...
+</style>
+
+<audio src="localhost:5000/api/stream" autoplay autobuffer></audio>
+
+<paper-card>
+...
+```
+
+Audio should start playing immediately!
