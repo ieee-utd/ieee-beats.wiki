@@ -9,6 +9,6 @@ You'll need a few things to get started.
 
 ## Next Steps
 
-- If you want to learn more about web development basics, head over to the [Introduction](intro) page.
-- If you're ready to get started, read the [Step 0: Installation](installation) page.
-- Once you've installed everything on your system, go to [Step 1: Project Structure](structure).
+- If you want to learn more about web development basics, head over to the "Introduction" page.
+- If you're ready to get started, read the "Step 0: Installation" page.
+- Once you've installed everything on your system, go to "Project Structure" and then to "Step 1".
