@@ -306,8 +306,10 @@ We will test this code in the next Part.
 
 ### Summing Up
 
+- **HTTP**: Protocol that specifies how to send data over the Internet
+- **REST**: When we send a request, we use one of GET, POST, DELETE, etc. and send that to a given URL (with headers and, if allowed, a body). The response returned is also formatted by REST specification.
 - **NodeJS**: Our back-end server technology, allowing us to write JavaScript that interacts with the filesystem
-- **ExpressJS**: A nodeJS import that allows making APIs quickly and easily.
+- **ExpressJS**: A nodeJS import that allows making REST APIs quickly and easily.
 - **Headers**: Part of an HTTP request that specifies certain "metadata"
 - **Streams**: Allows NodeJS to send the file as it is being read (instead of reading the entire file then sending it)
 - **Chunking**: A method that allows sending small parts of a large file (as opposed to sending the entire file)
