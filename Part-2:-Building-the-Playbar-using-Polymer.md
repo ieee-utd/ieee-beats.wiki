@@ -173,10 +173,10 @@ Now, let's use our primary color in `beats-playbar`:
 
 If the playbar is "IEEE indigo" now, :+1:. We can use any variable in the `:host` section of `shared-styles` because we explicitly included it in our file with `<style include="shared-styles">...</style>`.
 
-Next, let's push our playbar to the bottom of the page using `fixed` Positioning (read [MDN guide on Positioning](https://developer.mozilla.org/en-US/docs/Web/CSS/position).
+Next, let's push our playbar to the bottom of the page using `fixed` Positioning (read [MDN guide on Positioning](https://developer.mozilla.org/en-US/docs/Web/CSS/position)).
 
 <details> 
-<summary>Possible Solution</summary>
+<summary>Possible Solutions</summary>
 
 ``` css
 :host {
@@ -204,3 +204,243 @@ OR equally valid
 ```
 
 </details>
+
+Let's make it look a bit better by adding padding around the word "content". Try the [padding (MDN docs)](https://developer.mozilla.org/en-US/docs/Web/CSS/padding) property.
+
+<details> 
+<summary>Possible Solution</summary>
+
+``` css
+:host {
+  display: block;
+  background-color: var(--color-primary);
+  color: white;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  padding: 16px; /*16px padding on each side*/
+}
+```
+
+</details>
+
+Now, let's learn how to use a Polymer component, in this case a [`paper-card` (Web Components)](https://www.webcomponents.org/element/PolymerElements/paper-card). First, surround the "content" with a `paper-card`.
+
+``` html
+<template>
+<style include="shared-styles">
+ ...
+</style>
+
+<paper-card>
+content
+</paper-card>
+
+</template>
+```
+
+Then, transfer all of our styles over to the card.
+
+``` html
+<style include="shared-styles">
+  :host {
+    display: block;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+  }
+  paper-card {
+    display: block;
+    padding: 16px;
+    background-color: var(--color-primary);
+    color: white;
+  }
+</style>
+```
+
+Everything should look exactly the same (for now).
+
+*NOTE: Normally, we need to import `paper-card` into our HTML file. However, we don't need to import `paper-card` right now, because it is already imported in `beats-app.html`.*
+
+Next, let's add a [`paper-icon-button`](https://www.webcomponents.org/element/PolymerElements/paper-icon-button) inside our `paper-card`:
+
+``` html
+<paper-card>
+  <paper-icon-button icon="mdi:play"></paper-icon-button>
+</paper-card>
+```
+
+Try tapping it! If you look closely enough, we can see a ripple effect, but since the ripple is black, it's quite hard to see. Let's make sure that every `paper-icon-button` we make in the playbar has a white ripple.
+
+*Where did `mdi:play` come from? Check out https://materialdesignicons.com for a full list of icons. Simply prefix the name with `mdi:` and you can use any icon on that page! More technically, this works because we imported `mdi.html` in `beats-app.html`.*
+
+<details> 
+<summary>Solution</summary>
+
+Add this to your CSS:
+
+``` css
+paper-icon-button {
+  --paper-icon-button-ink-color: white;
+}
+```
+
+Couldn't find this? The property above is in the documentation of `paper-icon-button` (on WebComponents.org).
+
+</details>
+
+Since the play button is the focus of the playbar, let's give it a special style class...
+
+``` html
+<paper-card>
+  <paper-icon-button icon="mdi:play" class="play"></paper-icon-button>
+</paper-card>
+```
+
+... and style in to be both bigger and in our accent color.
+
+``` css
+paper-icon-button {
+ /* ... */
+}
+paper-icon-button.play { /*the "dot" indicates a class */
+  width: 48px;
+  height: 48px;
+  color: var(--color-accent);
+}
+```
+
+:+1:
+
+### Step 3
+
+Now, we will learn how to use **Flex Containers** to center content.
+
+To accomplish this, we will reference the [Polymer Flex Layout Guide](https://www.webcomponents.org/element/PolymerElements/iron-flex-layout/page/GUIDE.md).
+
+`iron-flex-layout` defines several **CSS Mixins** that allow developers to **layout** pages with ease. A CSS Mixin looks similar to a CSS variable, except you call it like this: `@apply --my-mixin`. Mixins set certain properties on the elements they are applied on.
+
+First, surround the `paper-icon-button` we already created with a new `div` with class `bar-container` (or whatever name you want).
+
+``` html
+<paper-card>
+  <div class="bar-container">
+    <paper-icon-button icon="mdi:play" class="play"></paper-icon-button>
+  </div>
+</paper-card>
+```
+
+Then, style the `bar-container` like so:
+
+``` css
+div.bar-container {
+  @apply --layout-horizontal;
+  @apply --layout-center-justified;
+  @apply --layout-center;
+}
+```
+
+And refresh. Notice how the play button is now centered! We created a **flex container** with a horizontal **cross-axis** (or the main layout axis). All items will be centered both along the cross-axis (`center-justified`) and the opposite axis (`center`).
+
+*NOTE: Again, this works because we already imported `iron-flex-layout.html`.*
+
+Now, add a rewind and fast forward button!
+
+<details> 
+<summary>Possible Solution</summary>
+
+``` html
+<paper-card>
+  <div class="bar-container">
+    <paper-icon-button icon="mdi:rewind-outline"></paper-icon-button>
+    <paper-icon-button icon="mdi:play" class="play"></paper-icon-button>
+    <paper-icon-button icon="mdi:fast-forward-outline"></paper-icon-button>
+  </div>
+</paper-card>
+```
+
+</details>
+
+We can also space the buttons so that they are further apart. Try this in CSS using `margin-left` and `margin-right`.
+
+<details> 
+<summary>Possible Solution</summary>
+
+``` css
+paper-icon-button {
+  --paper-icon-button-ink-color: white;
+  margin-left: 6px;
+  margin-right: 6px;
+}
+```
+
+</details>
+
+### Checkpoint
+
+Our `beats-playbar.html` should look like the one below. If it doesn't and still works to your liking, that's OK! Design is different for everyone.
+
+<details> 
+<summary>Possible Playbar HTML</summary>
+
+``` html
+<dom-module id="beats-playbar">
+  <template>
+    <style include="shared-styles">
+      :host {
+        display: block;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+      }
+      paper-card {
+        display: block;
+        background-color: var(--color-primary);
+        color: white;
+        padding: 16px;
+      }
+      paper-icon-button {
+        --paper-icon-button-ink-color: white;
+        margin-left: 6px;
+        margin-right: 6px;
+      }
+      paper-icon-button.play { /*the "dot" indicates a class*/
+        width: 48px;
+        height: 48px;
+        color: var(--color-accent);
+      }
+      div.bar-container {
+        @apply --layout-horizontal;
+        @apply --layout-center-justified;
+        @apply --layout-center;
+      }
+    </style>
+
+    <paper-card>
+      <div class="bar-container">
+        <paper-icon-button icon="mdi:rewind-outline"></paper-icon-button>
+        <paper-icon-button icon="mdi:play" class="play"></paper-icon-button>
+        <paper-icon-button icon="mdi:fast-forward-outline"></paper-icon-button>
+      </div>
+    </paper-card>
+
+  </template>
+
+  <script>
+    class BeatsPlaybar extends Polymer.Element {
+      static get is() { return 'beats-playbar'; }
+    }
+
+    window.customElements.define(BeatsPlaybar.is, BeatsPlaybar);
+  </script>
+</dom-module>
+```
+
+</details>
+
+### Step 4
+
+Next, we will add volume, repeat, and loop buttons using the same principles of **flex layout**. Be sure to keep open the Flex Layout Guide from before.
+
