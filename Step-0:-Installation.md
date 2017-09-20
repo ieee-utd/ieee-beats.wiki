@@ -15,6 +15,7 @@ If you are not already, you will become fairly familiar with the Terminal by the
 1. Type `cd ui` into the terminal to go into the `ui` folder. Then run `polymer serve --port 8000` to start running the User Interface on port 8000. Test the UI now by going to `localhost:8000` in a web browser.
 1. Open up a new folder then navigate (using `cd`) into the `api` folder. Run `node app.js` to start the API Server! Test the API now by going to `localhost:5000/api` in a web browser. You should see a welcome message!
 1. If both the API and UI tests passed, we're all done! Go onto the next step.
+1. *(Optional)* Install Atom, a really cool text editor. Download it from https://atom.io/.
 
 ## For Mac/Linux
 
@@ -29,3 +30,4 @@ If you are not already, you will become fairly familiar with the Terminal by the
 1. Type `cd ui` into the terminal to go into the `ui` folder. Then run `polymer serve --port 8000` to start running the User Interface on port 8000. Test the UI now by going to `localhost:8000` in a web browser.
 1. Open up a new folder then navigate (using `cd`) into the `api` folder. Run `node app.js` to start the API Server! Test the API now by going to `localhost:5000/api` in a web browser. You should see a welcome message!
 1. If both the API and UI tests passed, we're all done! Go onto the next step.
+1. *(Optional)* Install Atom, a really cool text editor. Download it from https://atom.io/.
